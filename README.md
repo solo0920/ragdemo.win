@@ -1,37 +1,60 @@
 # ragdemo.win
 
-`ragdemo.win` 的入口網站：預設以 NVIDIA 官網的黑綠對比、粗體幾何與性能感為靈感，介紹兩個本機優先的數位工具，並導向各自的子網站。右上角的風格按鈕可切換十種科技品牌語彙，選擇會保存在本機。
+`ragdemo.win` 的求職作品集入口網站。單頁靜態展示四個旗艦專案：Judgment RAG、分析師備考站、MIA Workstation 與量化智研 Quant Intelligence；以 NVIDIA 官網的黑綠對比、粗體幾何與性能感為預設視覺，右上角風格按鈕可切換十種科技品牌語彙，選擇會保存在本機。
 
-- **Prompter** — 區塊式 Markdown 提示詞編輯器：[prompter.ragdemo.win](https://prompter.ragdemo.win/)
-- **分析師備考站** — 證券投資分析人員考試備考網站：[analysis.ragdemo.win](https://analysis.ragdemo.win/)
+## 頁面結構
 
-兩個工具都是純靜態、零後端、無追蹤的專案。這個頁面同樣不使用框架、不載入外部字型或 CDN、不執行追蹤腳本。
+- **精簡 Hero**：一段摘要與四個大型專案按鈕，直接前往下方四個專案重點。
+- **四個專案摘要**：每個專案先以 tagline、重點強項三格與關鍵數字說明「為什麼值得看」，再展開工程亮點、對應 spec、截圖畫廊、系統流程與公開邊界。
+- **規格驅動交付**：整理四個專案採用的 Spec Kit、OpenSpec 與 SPEC v3 規格，摘錄關鍵 MUST 規則與自動化驗證成果。
+- **公開邊界**：明確區分可公開瀏覽的靜態網站與只以截圖展示的系統，說明展示模式、合成資料、Tier 1 資料分級與 manifest 驗證。
+- **能力地圖**：AI／RAG、資料與後端、前端與桌面、交付與品質四組能力。
+
+## 四個專案
+
+- **Judgment RAG** — 金融法規 × 判決的引用式問答平台。99 條金融法規白名單、4,714,967 筆金融判決、222,152 條法規／命令條文、Qdrant 雙索引、SSE 即時 pipeline、混合版本備份與展示模式邊界；744 tests pass。
+- **分析師備考站** — [analysis.ragdemo.win](https://analysis.ragdemo.win/) 公開零後端靜態備考網站。8 個科目、137 章、343 個學習單元、2,604 張名詞卡、7,399 題選擇題、666 題計算申論與 8,065 題搜尋索引；422,114 項內容驗證、9,118 條站內連結零失敗。
+- **MIA Workstation** — Electron + React + TypeScript 醫療影像與 EEG 桌面工作站。DICOM／PACS、MNE 驅動的 EEG 波形與分析、PyTorch 訓練與評鑑治理、OpenSpec 審核與人工驗收；43 份 OpenSpec 主規格、Privacy Inspection 與 append-only audit。
+- **量化智研 Quant Intelligence** — 結合資料架構、Graph RAG 與 Power BI 的量化研究平台（Data Architecture · Graph RAG · Decision Intelligence）。研究底座為 97 檔 × 142 月、凍結 pilot_v1_method manifest（29 檔 SHA-256）、交易成本與容量敏感度、R1–R8 穩健性及誠實負面結果；Graph RAG 離線評測沙盒（25 節點 × 49 關係、固定 12 題、Recall@3 0.903）、Power BI-ready 星型模型（8 表、44,444 列、9/9 品質檢查）與本機控制台（總覽／作品集／平台架構／AI 實驗室／資料與 BI／研究報告／個股／風險模型）；對外 Tier 1 Demo 只讀凍結衍生結果。
 
 ## 專案結構
 
 ```text
 .
 ├── public/                    # Cloudflare Pages 的輸出目錄
-│   ├── index.html             # 首頁
+│   ├── index.html             # 首頁（作品集）
 │   ├── 404.html               # 自訂 404
 │   ├── favicon.svg
 │   ├── apple-touch-icon.png
 │   ├── og-image.png           # 1200 × 630 社群分享圖
 │   ├── robots.txt
 │   ├── sitemap.xml
-│   ├── _headers               # 安全性標頭與快取規則
-│   ├── _redirects             # /prompter、/analysis、GitHub 捷徑
+│   ├── _headers               # 安全性標頭與快取規則（含 JSON-LD CSP hash）
+│   ├── _redirects             # /analysis、GitHub 與舊有 Prompter 捷徑
 │   └── assets/
 │       ├── css/
-│       │   ├── main.css       # 版面、元件與基礎 token
+│       │   ├── main.css       # 版面、元件、作品集樣式與基礎 token
 │       │   └── themes.css     # 十種風格的 token 覆寫
 │       ├── js/
-│       │   ├── main.js        # 導覽、進場動畫、風格選單
+│       │   ├── main.js        # 導覽、進場動畫、風格選單、截圖切換與 Lightbox
 │       │   └── theme-init.js  # 首屏前還原已儲存風格
-│       └── images/            # 產品截圖與 App 圖示
+│       └── images/
+│           ├── projects/      # 四個專案的網站／App 截圖（WebP，16:10）
+│           └── ...            # 站點圖示
 ├── wrangler.toml              # Pages 專案與輸出目錄設定
 └── README.md
 ```
+
+## 截圖來源
+
+`public/assets/images/projects/` 內的截圖皆取自實際網站或桌面 App：
+
+- **Judgment**：公開首頁、本機管理員模式的 RAG 檢索（引用式回答與法條／判決來源）、資料庫查詢與報表、資料處理（判決匯入、Embedding 主機／模型與 369 個月匯入檔案時間表）。
+- **分析師備考站**：總體經濟學公式專區、考古題練習庫、國民所得會計帳流程圖、題組解析展開題目與逐選項解析；四張皆採 NVIDIA 深色主題。
+- **MIA**：實際啟動 Electron App v0.2.4，載入 T0 合成 DICOM、測試 EEG fixture（開啟自動垂直縮放，四通道波形依各自範圍填滿列內）、公開授權 EEGMMIDB 衍生的 Routine Scalp EEG DICOM、EEGNet 模型與人工驗收工作台（`add-eeg-viewer-adaptive-scale`）；本機路徑已置換為 `/workspace/mia`。
+- **量化智研**：本機控制台管理員模式的新版總覽（量化智研品牌定位與四條職能主線）、平台架構（六層架構與 BI／Graph RAG 摘要）、AI 實驗室（Graph RAG 固定 12 題評測）、資料與 BI（8 表 44,444 列、9/9 品質檢查與 manifest）；皆取自實際畫面（`#/overview`、`#/platform`、`#/ai-lab`、`#/bi`），Graph RAG 使用離線專案語料，BI 僅含 2013–2024 研究期間，控制台畫面為靜態展示，Tier 1 Demo 對外只呈現研究衍生結果。
+
+截圖以 `cwebp` 轉為 WebP 後放入 `assets/images/projects/`；替換時維持 16:10 裁切比例（`1600 × 1000` 或 `1440 × 900`）。
 
 ## 本機預覽
 
@@ -60,7 +83,7 @@ python3 -m http.server 8788 --directory public
    - **Build command**：留空
    - **Build output directory**：`public`
    - **Root directory**：`/`（預設）
-4. 部署後到 **Custom domains** 加入 `ragdemo.win` 與 `www.ragdemo.win`。若兩者都要保留，建議在 Cloudflare 建立 Redirect Rule，將 `www.ragdemo.win/*` 以 301 導向 `https://ragdemo.win/:splat`，避免重複內容。
+4. 部署後到 **Custom domains** 加入 `ragdemo.win` 與 `www.ragdemo.win`。
 
 因為沒有建置步驟，Cloudflare 會直接發佈 `public/` 內容。
 
@@ -71,30 +94,21 @@ npx wrangler login
 npx wrangler pages deploy public --project-name ragdemo-win
 ```
 
-若使用專案內的 `wrangler.toml`，輸出目錄已設為 `public`。
-
-### 子網域
-
-`prompter.ragdemo.win` 與 `analysis.ragdemo.win` 是各自獨立的 Cloudflare Pages 專案，請在對應專案的 **Custom domains** 中綁定，不需要放在這個 repository。
-
-> 注意：Prompter 的正式子網域是 **prompter**.ragdemo.win（不是 promper）。本網站所有連往 Prompter 的連結都使用 `prompter.ragdemo.win`。`public/_redirects` 另外保留了 `/promper` 路徑的導轉，方便打錯字時仍能抵達。
-
 ## 設計與實作備註
 
-- **預設視覺**：NVIDIA 風格的黑底、`#76b900` 行動色、粗體標題、接近直角的幾何與高對比；切換到 Apple 時則回到留白、`#0066cc` 與 SF Pro 系統字體節奏。產品截圖僅使用一層柔和陰影。
-- **風格系統**：右上角調色盤按鈕開啟原生 Popover 選單，提供 `apple`、`meta`、`nvidia`、`tesla`、`ibm`、`oracle`、`stripe`、`shopify`、`spotify`、`uber` 十種風格。設計參考取自 [getdesign.md](https://getdesign.md/) 上這十家科技公司的 DESIGN.md 分析，僅以色彩、字體堆疊、字重、字距與圓角等 CSS token 重新詮釋，不複製任何品牌素材。
-- **風格持續性**：選擇寫入 `localStorage` 的 `ragdemo-style`；`assets/js/theme-init.js` 在 CSS 載入前套用 `data-style`，避免首屏閃爍。CSP 不允許 inline style，所有主題皆由 `themes.css` 的 token 覆寫完成。
-- **互動**：原生 `<dialog>` 行動版選單、原生 Popover 風格選單、`IntersectionObserver` 進場動畫、`prefers-reduced-motion` 支援、固定導覽列捲動細線。全部由 `assets/js/main.js` 處理。
-- **無外部請求**：沒有 Google Fonts、沒有 CDN、沒有分析工具；CSP 的 `connect-src` 限制為 `'self'`，不允許連線到任何外部來源。各風格若指定品牌專有字型，只會在本機已安裝時使用，否則回退到系統字體。
+- **預設視覺**：NVIDIA 風格的黑底、`#76b900` 行動色、粗體標題、接近直角的幾何與高對比；切換到 Apple 時回到留白、`#0066cc` 與系統字體節奏。
+- **風格系統**：右上角調色盤按鈕開啟原生 Popover 選單，提供 `apple`、`meta`、`nvidia`、`tesla`、`ibm`、`oracle`、`stripe`、`shopify`、`spotify`、`uber` 十種風格。各區段使用 `themes.css` 的 `--hero-*`、`--tools-*`、`--dark-*`、`--light-*`、`--closing-*`、`--footer-*` token，確保深色與淺色主題都有足夠對比。
+- **風格持續性**：選擇寫入 `localStorage` 的 `ragdemo-style`；`theme-init.js` 在 CSS 載入前套用 `data-style`，避免首屏閃爍。
+- **互動**：原生 `<dialog>` 行動版選單與截圖 Lightbox、原生 Popover 風格選單、`IntersectionObserver` 進場動畫、截圖縮圖切換、`prefers-reduced-motion` 支援、固定導覽列捲動細線。全部由 `assets/js/main.js` 處理。
+- **無外部請求**：沒有 Google Fonts、沒有 CDN、沒有分析工具；CSP 的 `connect-src` 限制為 `'self'`。所有截圖與資源皆為本機檔案。
 - **CSP**：`public/_headers` 內的 `script-src` 包含首頁 JSON-LD 的 SHA-256 hash。若修改 `index.html` 的 JSON-LD，請重新計算並更新 hash：
 
   ```bash
   node -e 'const fs=require("fs"),c=require("crypto");const h=fs.readFileSync("public/index.html","utf8");const m=h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);console.log(c.createHash("sha256").update(m[1]).digest("base64"));'
   ```
 
-- **產品截圖**：`public/assets/images/prompter-editor*.webp` 與 `analysis-home*.webp` 是從兩個線上子網站擷取的 1600 × 1000 畫面，並提供 800／1200／1600 寬度給 `srcset` 選用；更新時替換同名檔案即可，版面已預留 16:10 比例。
-- **社群分享圖**：`public/og-image.png` 為 1200 × 630，已套用於 Open Graph 與 Twitter Card。
+- **無 inline style**：CSP `style-src 'self'` 不允許 inline style，所有版面與主題皆由 `main.css`、`themes.css` 與 token 完成。
 
 ## 授權
 
-入口網站的程式碼與設計以 MIT 精神提供。Prompter 與分析師備考站的內容、程式碼與第三方素材，依各自 repository 的授權與來源說明為準。
+入口網站的程式碼與設計以 MIT 精神提供。四個專案的內容、程式碼與第三方素材，依各自 repository 的授權與來源說明為準；Judgment、MIA 與量化智研的受限資料不隨本網站發佈。

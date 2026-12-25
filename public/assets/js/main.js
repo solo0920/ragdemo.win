@@ -198,4 +198,88 @@
       });
     }, 1800);
   }
+  /* ---------- Project screenshot galleries ---------- */
+  var lightbox = document.getElementById("shot-lightbox");
+  var lightboxImg = document.getElementById("shot-lightbox-img");
+  var lightboxCaption = document.getElementById("shot-lightbox-caption");
+  var lightboxClose = lightbox ? lightbox.querySelector("[data-lightbox-close]") : null;
+  var lightboxOpener = null;
+
+  var closeLightbox = function () {
+    if (!lightbox) return;
+    if (typeof lightbox.close === "function" && lightbox.open) {
+      lightbox.close();
+    } else {
+      lightbox.removeAttribute("open");
+      document.documentElement.classList.remove("lightbox-open");
+    }
+  };
+
+  var openLightbox = function (src, alt, caption, opener) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxOpener = opener || null;
+    lightboxImg.setAttribute("src", src);
+    lightboxImg.setAttribute("alt", alt || "");
+    if (lightboxCaption) lightboxCaption.textContent = caption || "";
+    document.documentElement.classList.add("lightbox-open");
+    if (typeof lightbox.showModal === "function") {
+      if (!lightbox.open) lightbox.showModal();
+    } else {
+      lightbox.setAttribute("open", "");
+    }
+  };
+
+  document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
+    var mainButton = gallery.querySelector("[data-lightbox-open]");
+    var mainImg = gallery.querySelector("[data-shot-main]");
+    var caption = gallery.querySelector("[data-shot-caption]");
+    var thumbs = Array.prototype.slice.call(gallery.querySelectorAll("[data-shot-src]"));
+
+    var currentShot = function () {
+      return {
+        src: mainImg ? mainImg.getAttribute("src") : "",
+        alt: mainImg ? mainImg.getAttribute("alt") : "",
+        caption: caption ? caption.textContent : ""
+      };
+    };
+
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener("click", function () {
+        if (!mainImg) return;
+        var src = thumb.getAttribute("data-shot-src") || "";
+        var alt = thumb.getAttribute("data-shot-alt") || "";
+        var text = thumb.getAttribute("data-shot-caption") || "";
+        mainImg.setAttribute("src", src);
+        mainImg.setAttribute("alt", alt);
+        if (caption) caption.textContent = text;
+        if (mainButton) mainButton.setAttribute("aria-label", "放大檢視截圖：" + alt);
+        thumbs.forEach(function (item) {
+          item.setAttribute("aria-pressed", item === thumb ? "true" : "false");
+        });
+      });
+    });
+
+    if (mainButton && mainImg) {
+      mainButton.addEventListener("click", function () {
+        var shot = currentShot();
+        openLightbox(shot.src, shot.alt, shot.caption, mainButton);
+      });
+    }
+  });
+
+  if (lightbox) {
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", closeLightbox);
+    }
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) closeLightbox();
+    });
+    lightbox.addEventListener("close", function () {
+      document.documentElement.classList.remove("lightbox-open");
+      if (lightboxOpener && typeof lightboxOpener.focus === "function") {
+        lightboxOpener.focus();
+      }
+      lightboxOpener = null;
+    });
+  }
 })();
