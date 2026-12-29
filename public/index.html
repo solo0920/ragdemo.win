@@ -324,6 +324,19 @@
               </li>
             </ul>
 
+            <div class="pf-tech">
+              <p class="pf-tech-title">TECH STACK</p>
+              <dl class="pf-tech-list">
+                <div><dt>主要語言</dt><dd>Python 3.10+（建議 3.12）· Vanilla JavaScript／HTML／CSS</dd></div>
+                <div><dt>前端／App</dt><dd>FastAPI 直接服務的無 build SPA 主控台；司法觀測為靜態 HTML + ECharts（預聚合資料）；Cloudflare Pages 公開站（judgment.ragdemo.win）</dd></div>
+                <div><dt>後端框架</dt><dd>FastAPI + Uvicorn；SQLAlchemy 2 + psycopg 3、DuckDB、PyArrow、httpx、psutil；pytest（744 tests）、ruff</dd></div>
+                <div><dt>資料庫／儲存</dt><dd>PostgreSQL 16（current／history 版本與 audit）· Qdrant v1.19.1（判決＋法規雙索引）· 不可變 Parquet 原始快照與 ZIP 備份</dd></div>
+                <div><dt>容器／部署</dt><dd>Docker Compose（PostgreSQL + Qdrant；macOS OrbStack／Docker Desktop）· x570 GPU 服務（systemd／llama.cpp）· Cloudflare Pages + cloudflared Tunnel · macOS LaunchAgent（com.judgment.web／com.judgment.rerank）</dd></div>
+                <div><dt>監測／重啟／Health</dt><dd>有：<code>/api/health</code>（ok／503 + readiness）· <code>127.0.0.1:9201</code> 電源控制器 <code>/api/power/status|start|stop</code> · <code>up.sh</code>／<code>down.sh</code>、tmux <code>judgment-web</code> · LaunchAgent watchdog 與 <code>--status</code>／<code>--restart</code> · Compose healthcheck</dd></div>
+                <div><dt>AI／檢索</dt><dd>llama.cpp llama-server（x570 優先、MBP fallback）：bge-m3 embedding、bge-reranker-v2-m3、gemma3:4b；dense + BM25 融合 + cross-encoder rerank</dd></div>
+              </dl>
+            </div>
+
             <div class="pf-spec-refs pf-spec-refs--dark">
               <p class="pf-spec-refs-title">對應規格</p>
               <ul>
@@ -471,6 +484,19 @@
               </li>
             </ul>
 
+            <div class="pf-tech">
+              <p class="pf-tech-title">TECH STACK</p>
+              <dl class="pf-tech-list">
+                <div><dt>主要語言</dt><dd>TypeScript（Electron／React 19）· Python 3.10+（MNE 分析、FastAPI 後端、PyTorch）</dd></div>
+                <div><dt>前端／App</dt><dd>Electron 45 + React 19 + Vite 8／electron-vite + Zustand + dcmjs；Windows（NSIS）、macOS（DMG／ZIP，x64／arm64）、Linux（AppImage／DEB）；electron-updater + GitHub Releases 自動更新</dd></div>
+                <div><dt>後端框架</dt><dd>FastAPI + Uvicorn（x570 遠端 GPU 後端）；Python MNE sidecar（JSON Lines over stdio、無網路監聽）；PyTorch、ONNX Runtime、PyArrow；Vitest／pytest／Playwright</dd></div>
+                <div><dt>資料庫／儲存</dt><dd>無 PostgreSQL／Redis；SQLite WAL + hash-chain（AI Platform 控制平面、實驗帳本、本機資料庫索引）· Orthanc DICOM（T0 Demo）· Parquet／EDF／FIF／JSON manifest 檔案</dd></div>
+                <div><dt>容器／部署</dt><dd>Docker Compose GPU 後端（pytorch/pytorch 2.4.1 CUDA 12.1、NVIDIA Container Toolkit、restart unless-stopped）· 本機 <code>mia-demo</code> Orthanc 26.12.0（僅 loopback）· App「Docker」模組以 Docker CLI 管理容器／一鍵啟停 EEG Demo</dd></div>
+                <div><dt>監測／重啟／Health</dt><dd>有（App 內建 Docker 模組）：容器狀態、health、restart policy、logs 與 start／stop／restart；FastAPI <code>GET /health</code> 回傳版本／CUDA／裝置，設定頁「測試連線」會呼叫；Compose 每 30 秒 healthcheck；無獨立常駐 watchdog</dd></div>
+                <div><dt>模型／分析</dt><dd>PyTorch CUDA（CPU fallback）、EEGNet、ONNX Runtime、MNE、pydicom；訓練／評鑑 worker 可為本機子程序或固定 digest Docker 容器</dd></div>
+              </dl>
+            </div>
+
             <div class="pf-spec-refs pf-spec-refs--light">
               <p class="pf-spec-refs-title">對應規格</p>
               <ul>
@@ -580,6 +606,18 @@
                 <span>GitHub Actions 執行 <code>verify.sh</code>：內容邊界、公式 KaTeX 編譯、SEO、站內連結與版本標記；390／1280 與深淺主題的 Chrome CDP smoke checks 阻擋回歸。</span>
               </li>
             </ul>
+
+            <div class="pf-tech">
+              <p class="pf-tech-title">TECH STACK</p>
+              <dl class="pf-tech-list">
+                <div><dt>主要語言</dt><dd>Vanilla JavaScript（瀏覽器 ES modules）· HTML／CSS；Node.js ≥ 22 僅供建置與驗證</dd></div>
+                <div><dt>前端／App</dt><dd>零框架靜態 SPA（hash routing、無 CDN、無外部字型）；桌面／行動瀏覽器、<code>file://</code> 可離線閱讀；內嵌 KaTeX、MiniSearch、Pele</dd></div>
+                <div><dt>後端框架</dt><dd>無後端（純靜態）；Node CLI（esbuild 0.28.2、wrangler 4.169.0）執行建置、驗證與部署</dd></div>
+                <div><dt>資料庫／儲存</dt><dd>無資料庫；題庫／公式／搜尋索引分包內嵌 JS；<code>localStorage</code> 儲存複習進度（analyst-prep-progress-v1）</dd></div>
+                <div><dt>容器／部署</dt><dd>無 Docker；GitHub Actions（Node 22）→ <code>verify.sh</code> → <code>npx wrangler deploy</code> → Cloudflare Workers Static Assets（analysis.ragdemo.win）</dd></div>
+                <div><dt>監測／重啟／Health</dt><dd>無常駐 server app 或 health endpoint；部署後 <code>check-live.sh</code> 比對 <code>/version.json</code> 與 commit；Cloudflare Deployments 可 Rollback；推送／重跑 workflow 即重新部署</dd></div>
+              </dl>
+            </div>
 
             <div class="pf-spec-refs pf-spec-refs--dark">
               <p class="pf-spec-refs-title">對應規格</p>
@@ -694,6 +732,19 @@
                 <span>FastAPI 控制台只綁 127.0.0.1，Google OAuth 僅允許管理者；整合總覽、作品集、平台架構、AI 實驗室、資料與 BI、研究報告、個股分析、風險模型（prototype 如實標示）與 Pipeline。6 策略回測引擎經熱點優化由 18.2 秒降至 3.97 秒且 parity 一致；Tier 1 Demo 只讀凍結 manifest 的衍生結果。</span>
               </li>
             </ul>
+
+            <div class="pf-tech">
+              <p class="pf-tech-title">TECH STACK</p>
+              <dl class="pf-tech-list">
+                <div><dt>主要語言</dt><dd>Python 3.11+（研究管線、FastAPI 控制台）· Vanilla JavaScript／HTML／CSS（無 build 前端）· Bash</dd></div>
+                <div><dt>前端／App</dt><dd>本機控制台 <code>127.0.0.1:8787</code>（管理者 Google OAuth）與 Tier 1 唯讀 Demo <code>8788</code>；Lightweight Charts 5.0.0、KaTeX（vendored）；Power BI-ready 星型模型（8 表／44,444 列）</dd></div>
+                <div><dt>後端框架</dt><dd>FastAPI + Uvicorn；pandas／PyArrow、Statsmodels／linearmodels、scikit-learn、Matplotlib；httpx／pytest／ruff</dd></div>
+                <div><dt>資料庫／儲存</dt><dd>無關聯式資料庫；Parquet 資料湖（data/clean、data/features、reports/demo bundle）＋ YAML／JSON config、manifest、<code>.run/sessions.json</code> 與 PID／log 檔</dd></div>
+                <div><dt>容器／部署</dt><dd>無 Docker／OrbStack；uv + <code>.venv</code> 本機執行，<code>up.sh</code>／<code>down.sh</code>／<code>restart.sh</code> 背景管理（nohup + PID）；僅綁 loopback；<code>scripts/fetch_full_hourly.sh</code> 批次抓取</dd></div>
+                <div><dt>監測／重啟／Health</dt><dd><code>up.sh</code> 檢查 <code>/api/auth/me</code> 就緒並寫入 <code>.run/console.pid</code>／<code>console.log</code>；<code>down.sh</code> 先 SIGTERM 再 SIGKILL（<code>--force</code>）；<code>restart.sh</code> 重啟；Demo 提供 <code>GET /healthz</code>；無獨立常駐 watchdog</dd></div>
+                <div><dt>AI／資料科學</dt><dd>Graph RAG 離線評測（TF-IDF baseline vs 1-hop、Neo4j Cypher 匯出，不呼叫外部 LLM）· 6 策略回測引擎 · Barra-style 風險模型（prototype）</dd></div>
+              </dl>
+            </div>
 
             <div class="pf-result pf-result--light" aria-label="量化智研平台成果摘要">
               <div><span>Graph RAG Recall@3</span><strong>0.903</strong><small>baseline 0.792</small></div>
