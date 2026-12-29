@@ -2106,6 +2106,35 @@ html.menu-open body {
   max-width: 900px;
 }
 
+.pf-hero-role {
+  margin: 0 0 16px;
+  color: var(--hero-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-hero-role::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: var(--hero-eyebrow);
+}
+
+.pf-hero-role-lead {
+  color: var(--hero-eyebrow);
+  font-weight: 700;
+}
+
+.pf-hero-role-item {
+  white-space: nowrap;
+}
+
 .pf-hero h1 {
   margin: 0;
   color: var(--hero-ink);
@@ -3521,6 +3550,17 @@ html.menu-open body {
 @media (max-width: 640px) {
   .pf-hero--compact {
     padding: 96px 20px 48px;
+  }
+
+  .pf-hero-role {
+    margin-bottom: 12px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .pf-hero-role::before {
+    width: 16px;
+    margin-right: 8px;
   }
 
   .pf-hero h1 {
