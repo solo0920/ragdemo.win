@@ -12,7 +12,7 @@
 
 ## 四個專案
 
-- **Judgment RAG** — 金融法規 × 判決的引用式問答與司法觀測平台。RAG 端以 99 條金融法規白名單、4,714,967 筆金融判決、222,152 條法規／命令條文、Qdrant 雙索引、SSE 即時 pipeline、混合版本備份與展示模式邊界構成；司法觀測端涵蓋 1996–2026 年 22,734,700 筆判決、44 所法院、11,809 部法規、8,585,192 筆法條引用與 9 頁觀測導覽（8 大分析模組）；744 tests pass。
+- **Judgment RAG** — [judgment.ragdemo.win](https://judgment.ragdemo.win/) 金融法規 × 判決的引用式問答與司法觀測平台。RAG 端以 99 條金融法規白名單、4,714,967 筆金融判決、222,152 條法規／命令條文、Qdrant 雙索引、SSE 即時 pipeline、混合版本備份與展示模式邊界構成；司法觀測端涵蓋 1996–2026 年 22,734,700 筆判決、44 所法院、11,809 部法規、8,585,192 筆法條引用與 9 頁觀測導覽（8 大分析模組）；744 tests pass。
 - **MIA Workstation** — Electron + React + TypeScript 醫療影像與 EEG 桌面工作站。DICOM／PACS、MNE 驅動的 EEG 波形與分析、PyTorch 訓練與評鑑治理、OpenSpec 審核與人工驗收；43 份 OpenSpec 主規格、Privacy Inspection 與 append-only audit。
 - **分析師備考站** — [analysis.ragdemo.win](https://analysis.ragdemo.win/) 公開零後端靜態備考網站。8 個科目、137 章、343 個學習單元、2,604 張名詞卡、7,399 題選擇題、666 題計算申論與 8,065 題搜尋索引；422,114 項內容驗證、9,118 條站內連結零失敗。
 - **量化智研 Quant Intelligence** — 結合資料架構、Graph RAG 與 Power BI 的量化研究平台（Data Architecture · Graph RAG · Decision Intelligence）。研究底座為 97 檔 × 142 月、凍結 pilot_v1_method manifest（29 檔 SHA-256）、交易成本與容量敏感度、R1–R8 穩健性及誠實負面結果；Graph RAG 離線評測沙盒（25 節點 × 49 關係、固定 12 題、Recall@3 0.903）、Power BI-ready 星型模型（8 表、44,444 列、9/9 品質檢查）與本機控制台（總覽／作品集／平台架構／AI 實驗室／資料與 BI／研究報告／個股／風險模型）；對外 Tier 1 Demo 只讀凍結衍生結果。
