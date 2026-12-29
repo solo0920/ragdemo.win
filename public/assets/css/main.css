@@ -2572,11 +2572,9 @@ html.menu-open body {
 }
 
 .pf-tech {
-  margin-top: 26px;
-  padding: 16px 18px;
-  border: 1px solid var(--pf-line);
-  border-radius: var(--card-radius);
-  background: color-mix(in srgb, var(--pf-ink) 3%, transparent);
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--pf-line);
 }
 
 .pf-tech-title {
@@ -2587,52 +2585,9 @@ html.menu-open body {
   letter-spacing: 0.13em;
 }
 
-.pf-tech-list {
-  display: grid;
-  margin-top: 8px;
-}
-
-.pf-tech-list > div {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 10px;
-  padding: 8px 0;
-  border-top: 1px solid color-mix(in srgb, var(--pf-ink) 9%, transparent);
-}
-
-.pf-tech-list > div:first-child {
-  padding-top: 2px;
-  border-top: 0;
-}
-
-.pf-tech-list > div:last-child {
-  padding-bottom: 2px;
-}
-
-.pf-tech-list dt {
-  color: var(--pf-muted);
-  font-size: 10.5px;
-  font-weight: 600;
-  line-height: 1.65;
-  letter-spacing: 0.04em;
-}
-
-.pf-tech-list dd {
-  margin: 0;
-  color: var(--pf-soft);
-  font-size: 12px;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-
-.pf-tech-list code {
-  padding: 1px 4px;
-  border-radius: 3px;
-  background: color-mix(in srgb, var(--pf-ink) 8%, transparent);
-  color: var(--pf-ink);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.9em;
-  overflow-wrap: anywhere;
+.pf-tech .pf-tech-list {
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .pf-spec-refs {
@@ -3695,12 +3650,8 @@ html.menu-open body {
   }
 
   .pf-tech {
-    padding: 14px;
-  }
-
-  .pf-tech-list > div {
-    grid-template-columns: 78px minmax(0, 1fr);
-    gap: 8px;
+    margin-top: 24px;
+    padding-top: 18px;
   }
 
   .pf-stats dd {
