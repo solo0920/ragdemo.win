@@ -2769,6 +2769,193 @@ html.menu-open body {
   line-height: 1.6;
 }
 
+/* ---------- Judicial Observatory gallery ---------- */
+
+.pf-gallery--observatory {
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--card-radius);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--pf-eyebrow) 7%, transparent) 0%, transparent 130px),
+    color-mix(in srgb, var(--pf-ink) 2.5%, transparent);
+}
+
+.pf-obs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--pf-muted);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.pf-obs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--pf-ink);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.pf-obs-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--pf-eyebrow);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pf-eyebrow) 18%, transparent);
+}
+
+.pf-obs-range {
+  color: var(--pf-muted);
+  letter-spacing: 0.06em;
+}
+
+.pf-gallery--observatory .pf-shot-frame {
+  aspect-ratio: 5 / 3;
+}
+
+.pf-gallery--observatory .pf-caption {
+  min-height: 4.95em;
+  padding-left: 11px;
+  border-left: 2px solid var(--pf-eyebrow);
+  font-size: 12px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.pf-gallery--observatory .pf-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pf-gallery--observatory .pf-thumb {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--pf-line);
+  border-radius: min(var(--card-radius), 8px);
+  background: color-mix(in srgb, var(--pf-ink) 3%, transparent);
+  color: var(--pf-ink);
+  text-align: left;
+  opacity: 0.62;
+}
+
+.pf-gallery--observatory .pf-thumb:hover {
+  border-color: color-mix(in srgb, var(--pf-eyebrow) 50%, var(--pf-line));
+  opacity: 0.9;
+}
+
+.pf-gallery--observatory .pf-thumb[aria-pressed="true"] {
+  border-color: var(--pf-eyebrow);
+  background: color-mix(in srgb, var(--pf-eyebrow) 7%, transparent);
+  box-shadow: 0 0 0 1px var(--pf-eyebrow);
+  opacity: 1;
+}
+
+.pf-obs-thumb-view {
+  display: block;
+  aspect-ratio: 5 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--pf-line);
+  background: #0b1119;
+}
+
+.pf-gallery--observatory .pf-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.pf-obs-thumb-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 8px;
+}
+
+.pf-obs-thumb-num {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--pf-ink) 8%, transparent);
+  color: var(--pf-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pf-gallery--observatory .pf-thumb[aria-pressed="true"] .pf-obs-thumb-num {
+  background: var(--pf-eyebrow);
+  color: var(--pf-bg);
+}
+
+.pf-obs-thumb-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pf-obs-thumb-text strong {
+  overflow: hidden;
+  color: var(--pf-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-obs-thumb-text small {
+  overflow: hidden;
+  color: var(--pf-muted);
+  font-size: 9.5px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (min-width: 641px) and (max-width: 980px) {
+  .pf-gallery--observatory .pf-gallery-thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .pf-gallery--observatory {
+    padding: 10px;
+  }
+
+  .pf-obs-thumb-meta {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .pf-obs-thumb-text small {
+    display: none;
+  }
+}
+
 /* ---------- Pipeline ---------- */
 
 .pf-pipeline {

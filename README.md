@@ -1,6 +1,6 @@
 # ragdemo.win
 
-`ragdemo.win` 的求職作品集入口網站。單頁靜態展示四個旗艦專案：Judgment RAG、分析師備考站、MIA Workstation 與量化智研 Quant Intelligence；以 NVIDIA 官網的黑綠對比、粗體幾何與性能感為預設視覺，右上角風格按鈕可切換十種科技品牌語彙，選擇會保存在本機。
+`ragdemo.win` 的求職作品集入口網站。單頁靜態展示四個旗艦專案：Judgment RAG、MIA Workstation、分析師備考站與量化智研 Quant Intelligence；以 NVIDIA 官網的黑綠對比、粗體幾何與性能感為預設視覺，右上角風格按鈕可切換十種科技品牌語彙，選擇會保存在本機。
 
 ## 頁面結構
 
@@ -12,9 +12,9 @@
 
 ## 四個專案
 
-- **Judgment RAG** — 金融法規 × 判決的引用式問答平台。99 條金融法規白名單、4,714,967 筆金融判決、222,152 條法規／命令條文、Qdrant 雙索引、SSE 即時 pipeline、混合版本備份與展示模式邊界；744 tests pass。
-- **分析師備考站** — [analysis.ragdemo.win](https://analysis.ragdemo.win/) 公開零後端靜態備考網站。8 個科目、137 章、343 個學習單元、2,604 張名詞卡、7,399 題選擇題、666 題計算申論與 8,065 題搜尋索引；422,114 項內容驗證、9,118 條站內連結零失敗。
+- **Judgment RAG** — 金融法規 × 判決的引用式問答與司法觀測平台。RAG 端以 99 條金融法規白名單、4,714,967 筆金融判決、222,152 條法規／命令條文、Qdrant 雙索引、SSE 即時 pipeline、混合版本備份與展示模式邊界構成；司法觀測端涵蓋 1996–2026 年 22,734,700 筆判決、44 所法院、11,809 部法規、8,585,192 筆法條引用與 9 頁觀測導覽（8 大分析模組）；744 tests pass。
 - **MIA Workstation** — Electron + React + TypeScript 醫療影像與 EEG 桌面工作站。DICOM／PACS、MNE 驅動的 EEG 波形與分析、PyTorch 訓練與評鑑治理、OpenSpec 審核與人工驗收；43 份 OpenSpec 主規格、Privacy Inspection 與 append-only audit。
+- **分析師備考站** — [analysis.ragdemo.win](https://analysis.ragdemo.win/) 公開零後端靜態備考網站。8 個科目、137 章、343 個學習單元、2,604 張名詞卡、7,399 題選擇題、666 題計算申論與 8,065 題搜尋索引；422,114 項內容驗證、9,118 條站內連結零失敗。
 - **量化智研 Quant Intelligence** — 結合資料架構、Graph RAG 與 Power BI 的量化研究平台（Data Architecture · Graph RAG · Decision Intelligence）。研究底座為 97 檔 × 142 月、凍結 pilot_v1_method manifest（29 檔 SHA-256）、交易成本與容量敏感度、R1–R8 穩健性及誠實負面結果；Graph RAG 離線評測沙盒（25 節點 × 49 關係、固定 12 題、Recall@3 0.903）、Power BI-ready 星型模型（8 表、44,444 列、9/9 品質檢查）與本機控制台（總覽／作品集／平台架構／AI 實驗室／資料與 BI／研究報告／個股／風險模型）；對外 Tier 1 Demo 只讀凍結衍生結果。
 
 ## 專案結構
@@ -39,7 +39,7 @@
 │       │   ├── main.js        # 導覽、進場動畫、風格選單、截圖切換與 Lightbox
 │       │   └── theme-init.js  # 首屏前還原已儲存風格
 │       └── images/
-│           ├── projects/      # 四個專案的網站／App 截圖（WebP，16:10）
+│           ├── projects/      # 四個專案的網站／App 截圖（WebP；Judgment 5:3、其餘 16:10）
 │           └── ...            # 站點圖示
 ├── wrangler.toml              # Pages 專案與輸出目錄設定
 └── README.md
@@ -49,12 +49,12 @@
 
 `public/assets/images/projects/` 內的截圖皆取自實際網站或桌面 App：
 
-- **Judgment**：公開首頁、本機管理員模式的 RAG 檢索（引用式回答與法條／判決來源）、資料庫查詢與報表、資料處理（判決匯入、Embedding 主機／模型與 369 個月匯入檔案時間表）。
-- **分析師備考站**：總體經濟學公式專區、考古題練習庫、國民所得會計帳流程圖、題組解析展開題目與逐選項解析；四張皆採 NVIDIA 深色主題。
+- **Judgment**：本機管理員模式的司法觀測（Judicial Observatory）四頁：00 司法總覽（22,734,700 筆判決、44 所法院、30 年趨勢與法律領域占比）、02 法院與地理（44 所法院泡泡地圖與臺北地院側寫）、04 法規與法條（11,809 部法規、法條引用 Top 12 與年度熱圖）、06 判決全文與語意（24 個關鍵字熱度矩陣與類別結構）；資料截止 2026-09-30，介面版本 2026-12-29（v0.1.0 · 92aaf79+）。
 - **MIA**：實際啟動 Electron App v0.2.4，載入 T0 合成 DICOM、測試 EEG fixture（開啟自動垂直縮放，四通道波形依各自範圍填滿列內）、公開授權 EEGMMIDB 衍生的 Routine Scalp EEG DICOM、EEGNet 模型與人工驗收工作台（`add-eeg-viewer-adaptive-scale`）；本機路徑已置換為 `/workspace/mia`。
+- **分析師備考站**：總體經濟學公式專區、考古題練習庫、國民所得會計帳流程圖、題組解析展開題目與逐選項解析；四張皆採 NVIDIA 深色主題。
 - **量化智研**：本機控制台管理員模式的新版總覽（量化智研品牌定位與四條職能主線）、平台架構（六層架構與 BI／Graph RAG 摘要）、AI 實驗室（Graph RAG 固定 12 題評測）、資料與 BI（8 表 44,444 列、9/9 品質檢查與 manifest）；皆取自實際畫面（`#/overview`、`#/platform`、`#/ai-lab`、`#/bi`），Graph RAG 使用離線專案語料，BI 僅含 2013–2024 研究期間，控制台畫面為靜態展示，Tier 1 Demo 對外只呈現研究衍生結果。
 
-截圖以 `cwebp` 轉為 WebP 後放入 `assets/images/projects/`；替換時維持 16:10 裁切比例（`1600 × 1000` 或 `1440 × 900`）。
+截圖以 WebP 格式放入 `assets/images/projects/`；替換時維持原圖比例（Judgment 司法觀測畫廊為 5:3、`1600 × 960`；其餘畫廊為 16:10、`1600 × 1000` 或 `1440 × 900`）。
 
 ## 本機預覽
 
