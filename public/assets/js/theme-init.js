@@ -17,13 +17,16 @@
     "spotify",
     "uber"
   ];
+  var fallback = "nvidia";
 
   try {
     var saved = window.localStorage.getItem("ragdemo-style");
-    if (saved && allowed.indexOf(saved) !== -1) {
-      document.documentElement.setAttribute("data-style", saved);
-    }
+    document.documentElement.setAttribute(
+      "data-style",
+      saved && allowed.indexOf(saved) !== -1 ? saved : fallback
+    );
   } catch (error) {
     /* Storage can be unavailable on file:// or in private modes. */
+    document.documentElement.setAttribute("data-style", fallback);
   }
 })();
