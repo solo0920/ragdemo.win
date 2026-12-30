@@ -2102,8 +2102,111 @@ html.menu-open body {
   margin: 0 auto;
 }
 
+.pf-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  align-items: end;
+  gap: 32px;
+}
+
 .pf-hero-intro {
+  min-width: 0;
   max-width: 900px;
+}
+
+.pf-hero-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: var(--card-radius);
+  background: var(--hero-tile-bg);
+  color: var(--hero-tile-ink);
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.pf-hero-demo:hover {
+  transform: translateY(-3px);
+  border-color: var(--hero-tile-hover);
+}
+
+.pf-hero-demo:focus-visible {
+  outline: 2px solid var(--hero-focus);
+  outline-offset: 3px;
+}
+
+.pf-hero-demo-thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--card-radius) - 6px);
+  background: #05080c;
+}
+
+.pf-hero-demo-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.pf-hero-demo:hover .pf-hero-demo-thumb img {
+  transform: scale(1.025);
+}
+
+.pf-hero-demo-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.pf-hero-demo-meta {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 2px 2px;
+}
+
+.pf-hero-demo-kicker {
+  color: var(--hero-tile-kicker);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}
+
+.pf-hero-demo strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--hero-tile-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pf-hero-demo strong span {
+  color: var(--hero-tile-kicker);
+  font-size: 14px;
+}
+
+.pf-hero-demo-desc {
+  color: var(--hero-tile-muted);
+  font-size: 11px;
+  line-height: 1.45;
 }
 
 .pf-hero-role {
@@ -2572,7 +2675,7 @@ html.menu-open body {
 }
 
 .pf-tech {
-  margin-top: 28px;
+  margin-top: 32px;
   padding-top: 22px;
   border-top: 1px solid var(--pf-line);
 }
@@ -2586,12 +2689,12 @@ html.menu-open body {
 }
 
 .pf-tech .pf-tech-list {
-  gap: 12px;
-  margin-top: 12px;
+  gap: 16px;
+  margin-top: 14px;
 }
 
 .pf-spec-refs {
-  margin-top: 26px;
+  margin-top: 32px;
   padding: 16px 18px;
   border: 1px solid var(--pf-line);
   border-radius: var(--card-radius);
@@ -2652,7 +2755,7 @@ html.menu-open body {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 32px;
 }
 
 .pf-result > div {
@@ -3523,6 +3626,15 @@ html.menu-open body {
     padding: 104px 24px 56px;
   }
 
+  .pf-hero-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  .pf-hero-demo {
+    width: min(100%, 380px);
+  }
+
   .pf-hero-buttons {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3593,6 +3705,14 @@ html.menu-open body {
     line-height: 1.65;
   }
 
+  .pf-hero-top {
+    gap: 20px;
+  }
+
+  .pf-hero-demo {
+    width: min(100%, 340px);
+  }
+
   .pf-hero-buttons {
     gap: 10px;
     margin-top: 26px;
@@ -3650,8 +3770,13 @@ html.menu-open body {
   }
 
   .pf-tech {
-    margin-top: 24px;
-    padding-top: 18px;
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+
+  .pf-spec-refs,
+  .pf-result {
+    margin-top: 28px;
   }
 
   .pf-stats dd {

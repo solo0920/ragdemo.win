@@ -4,7 +4,7 @@
 
 ## 頁面結構
 
-- **精簡 Hero**：一段摘要與四個大型專案按鈕，直接前往下方四個專案重點。
+- **精簡 Hero**：一段摘要、`/demo.pdf` 的 Demo 簡報縮圖連結（9 頁 PDF）與四個大型專案按鈕，直接前往下方四個專案重點。
 - **四個專案摘要**：每個專案先以 tagline、重點強項三格與關鍵數字說明「為什麼值得看」，再展開工程亮點、技術棧（語言、框架、資料庫、部署平台、Health／重啟機制）、對應 spec、截圖畫廊、系統流程與公開邊界。
 - **規格驅動交付**：整理四個專案採用的 Spec Kit、OpenSpec 與 SPEC v3 規格，摘錄關鍵 MUST 規則與自動化驗證成果。
 - **公開邊界**：明確區分可公開瀏覽的靜態網站與只以截圖展示的系統，說明展示模式、合成資料、Tier 1 資料分級與 manifest 驗證。
@@ -108,6 +108,8 @@ npx wrangler pages deploy public --project-name ragdemo-win
   ```
 
 - **無 inline style**：CSP `style-src 'self'` 不允許 inline style，所有版面與主題皆由 `main.css`、`themes.css` 與 token 完成。
+
+- **靜態資源快取**：CSS／JS 使用 `Cache-Control: public, max-age=0, must-revalidate`，並在 `index.html` 以 `?v=20261230-1` 版本字串載入以破除舊快取；圖片維持 1 天快取。修改 CSS／JS 後請同步更新 `?v=` 版本字串。
 
 ## 授權
 
