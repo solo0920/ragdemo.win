@@ -15,7 +15,7 @@
 - **Judgment RAG** — [judgment.ragdemo.win](https://judgment.ragdemo.win/) 金融法規 × 判決的引用式問答與司法觀測平台。RAG 端以 99 條金融法規白名單、4,714,967 筆金融判決、222,152 條法規／命令條文、Qdrant 雙索引、SSE 即時 pipeline、混合版本備份與展示模式邊界構成；司法觀測端涵蓋 1996–2026 年 22,734,700 筆判決、44 所法院、11,809 部法規、8,585,192 筆法條引用與 9 頁觀測導覽（8 大分析模組）；744 tests pass。
 - **MIA Workstation** — Electron + React + TypeScript 醫療影像與 EEG 桌面工作站。DICOM／PACS、MNE 驅動的 EEG 波形與分析、PyTorch 訓練與評鑑治理、OpenSpec 審核與人工驗收；43 份 OpenSpec 主規格、Privacy Inspection 與 append-only audit。
 - **分析師備考站** — [analysis.ragdemo.win](https://analysis.ragdemo.win/) 公開零後端靜態備考網站。8 個科目、137 章、343 個學習單元、2,604 張名詞卡、7,399 題選擇題、666 題計算申論與 8,065 題搜尋索引；422,114 項內容驗證、9,118 條站內連結零失敗。
-- **量化智研 Quant Intelligence** — 結合資料架構、Graph RAG 與 Power BI 的量化研究平台（Data Architecture · Graph RAG · Decision Intelligence）。研究底座為 97 檔 × 142 月、凍結 pilot_v1_method manifest（29 檔 SHA-256）、交易成本與容量敏感度、R1–R8 穩健性及誠實負面結果；Graph RAG 離線評測沙盒（25 節點 × 49 關係、固定 12 題、Recall@3 0.903）、Power BI-ready 星型模型（8 表、44,444 列、9/9 品質檢查）與本機控制台（總覽／作品集／平台架構／AI 實驗室／資料與 BI／研究報告／個股／風險模型）；對外 Tier 1 Demo 只讀凍結衍生結果。
+- **量化智研 Quant Intelligence** — 結合個股研究報告、Barra-style 風險模型與 Power BI 的量化研究平台（Data Architecture · Research Reports · Factor Risk Model · Power BI）。研究底座為 97 檔 × 142 月、凍結 pilot_v1_method manifest（29 檔 SHA-256）、交易成本與容量敏感度、R1–R8 穩健性及誠實負面結果，並追蹤 2,218 檔上市櫃／歷史下市候選宇宙；本機控制台提供個股分析（還原價、SMA／布林／EMA 雲／EMA 線／KD／RSI／MACD 等技術指標）、15 章個股研究報告產生器（畫面勾選 13/15 章、7 種匯出格式）、Reduced Barra-style 14 因子風險模型（131 個月、bias 與月歸因，prototype 未通過前如實標示）與 Power BI-ready 星型模型（8 表、44,444 列、9/9 品質檢查）；平台另含 Graph RAG 離線評測（25 節點 × 49 關係、固定 12 題、Recall@3 0.903）；對外 Tier 1 Demo 只讀凍結衍生結果。
 
 ## 專案結構
 
@@ -52,7 +52,7 @@
 - **Judgment**：本機管理員模式的司法觀測（Judicial Observatory）四頁：00 司法總覽（22,734,700 筆判決、44 所法院、30 年趨勢與法律領域占比）、02 法院與地理（44 所法院泡泡地圖與臺北地院側寫）、04 法規與法條（11,809 部法規、法條引用 Top 12 與年度熱圖）、06 判決全文與語意（24 個關鍵字熱度矩陣與類別結構）；資料截止 2026-09-30，介面版本 2026-12-29（v0.1.0 · 92aaf79+）。
 - **MIA**：實際啟動 Electron App v0.2.4，載入 T0 合成 DICOM、測試 EEG fixture（開啟自動垂直縮放，四通道波形依各自範圍填滿列內）、公開授權 EEGMMIDB 衍生的 Routine Scalp EEG DICOM、EEGNet 模型與人工驗收工作台（`add-eeg-viewer-adaptive-scale`）；本機路徑已置換為 `/workspace/mia`。
 - **分析師備考站**：總體經濟學公式專區、考古題練習庫、國民所得會計帳流程圖、題組解析展開題目與逐選項解析；四張皆採 NVIDIA 深色主題。
-- **量化智研**：本機控制台管理員模式的新版總覽（量化智研品牌定位與四條職能主線）、平台架構（六層架構與 BI／Graph RAG 摘要）、AI 實驗室（Graph RAG 固定 12 題評測）、資料與 BI（8 表 44,444 列、9/9 品質檢查與 manifest）；皆取自實際畫面（`#/overview`、`#/platform`、`#/ai-lab`、`#/bi`），Graph RAG 使用離線專案語料，BI 僅含 2013–2024 研究期間，控制台畫面為靜態展示，Tier 1 Demo 對外只呈現研究衍生結果。
+- **量化智研**：本機控制台管理員模式的四個頁面：個股分析（2330 台積電技術分析、還原價 K 線與 SMA／布林／EMA 雲／EMA 線／KD／RSI／MACD 等指標）、研究報告（15 章可選章節、畫面勾選 13/15 章、PDF／Markdown／Excel／Word／PowerPoint／HTML／JSON 七種匯出格式與使用限制）、模型（Reduced Barra-style v1 公式、符號表、輸入與未通過狀態）、風險模型（14 因子、131 個月、bias 對照與 2024-12 月歸因）；皆取自實際畫面（`#/stock`、`#/research`、`#/models`、`#/risk`），個股畫面資料截至 2026-12-31，風險模型為 prototype（未通過驗收前不作為正式風險預測），Tier 1 Demo 對外只呈現研究衍生結果。
 
 截圖以 WebP 格式放入 `assets/images/projects/`；替換時維持原圖比例（Judgment 司法觀測畫廊為 5:3、`1600 × 960`；其餘畫廊為 16:10、`1600 × 1000` 或 `1440 × 900`）。
 
